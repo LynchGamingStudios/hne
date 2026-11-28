@@ -31,19 +31,26 @@ write one line about the game feeling smoother and set "skip": false only if the
 Return ONLY JSON: {"skip": boolean, "tr": {"t": "max 5 words", "d": "max 22 words"}, "en": {"t": "max 5 words", "d": "max 22 words"}}.
 Turkish must be natural Turkish, not a translation of the English.`;
 
+const LINE = { type: "object", properties: { t: { type: "string" }, d: { type: "string" } }, required: ["t", "d"], additionalProperties: false };
+const SCHEMA = { type: "object", properties: { skip: { type: "boolean" }, tr: LINE, en: LINE }, required: ["skip", "tr", "en"], additionalProperties: false };
+
 let added = 0;
 for (const r of fresh) {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
     body: JSON.stringify({
-      model, max_tokens: 400, system: RULES,
+      // Thinking is on by default and counts against max_tokens: leave room (400 cut a reply off mid-JSON).
+      model, max_tokens: 4000, system: RULES,
+      output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
       messages: [{ role: "user", content: `Release: ${r.name || r.tag_name}\nNotes:\n${(r.body || "").slice(0, 6000)}` }],
     }),
   });
   if (!res.ok) throw new Error(`Anthropic API ${res.status}: ${await res.text()}`);
-  const text = (await res.json()).content.map(c => c.text || "").join("");
-  const out = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+  const msg = await res.json();
+  // A cut-off or declined reply is not written; the release is asked again on the next run.
+  if (msg.stop_reason !== "end_turn") { console.log(`No answer for ${r.tag_name} (stop_reason ${msg.stop_reason}); next run tries again.`); continue; }
+  const out = JSON.parse(msg.content.filter(c => c.type === "text").map(c => c.text).join(""));
   if (out.skip) { skipped.push(r.tag_name); console.log(`Skipped ${r.tag_name}`); continue; }
   added++;
   log.entries.unshift({ date: (r.published_at || r.created_at).slice(0, 10), tag: r.tag_name, tr: out.tr, en: out.en });
