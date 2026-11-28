@@ -1,7 +1,40 @@
 {
   "entries": [
-    {"date": "2026-11-27", "tag": "playtest-20261127-2055", "tr": {"t": "Trenine sahip çık", "d": "Trenler artık hasar alıyor, tamir ediliyor ve çalınabiliyor. Rakibinin trenini kaçır, ganimeti de senin olsun."}, "en": {"t": "Guard your train", "d": "Trains now take damage, get repaired and can be stolen. Hijack a rival's train and the loot comes with it."}},
-    {"date": "2026-11-25", "tag": "extraction", "tr": {"t": "Kaçış zamanı", "d": "Harita bir vadiyle çevrildi. Tek çıkış iki köprü; oraya ganimetiyle ulaşan kazanır."}, "en": {"t": "Time to run", "d": "The map is now ringed by a valley. Two bridges lead out; whoever reaches them with the loot wins."}},
-    {"date": "2026-11-22", "tag": "playtest", "tr": {"t": "İlk büyük soygun", "d": "Beş oyuncu, beş tren, tek kasaba. Raylar ilk kez gerçekten ısındı."}, "en": {"t": "The first big heist", "d": "Five players, five trains, one town. The rails finally heated up."}}
+    {
+      "date": "2026-11-27",
+      "tag": "playtest-20261127-2055",
+      "tr": {
+        "t": "Trenine sahip çık",
+        "d": "Trenler artık hasar alıyor, tamir ediliyor ve çalınabiliyor. Rakibinin trenini kaçır, ganimeti de senin olsun."
+      },
+      "en": {
+        "t": "Guard your train",
+        "d": "Trains now take damage, get repaired and can be stolen. Hijack a rival's train and the loot comes with it."
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "tag": "extraction",
+      "tr": {
+        "t": "Kaçış zamanı",
+        "d": "Harita bir vadiyle çevrildi. Tek çıkış iki köprü; oraya ganimetiyle ulaşan kazanır."
+      },
+      "en": {
+        "t": "Time to run",
+        "d": "The map is now ringed by a valley. Two bridges lead out; whoever reaches them with the loot wins."
+      }
+    },
+    {
+      "date": "2026-11-22",
+      "tag": "playtest",
+      "tr": {
+        "t": "İlk büyük soygun",
+        "d": "Beş oyuncu, beş tren, tek kasaba. Raylar ilk kez gerçekten ısındı."
+      },
+      "en": {
+        "t": "The first big heist",
+        "d": "Five players, five trains, one town. The rails finally heated up."
+      }
+    }
   ]
 }
