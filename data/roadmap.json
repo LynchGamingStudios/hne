@@ -1,0 +1,209 @@
+{
+  "updated": "2026-11-28",
+  "items": [
+    {
+      "id": "serpent-trains",
+      "status": "done",
+      "tr": {
+        "t": "Kendi sürdüğün trenler",
+        "d": "Önüne ray döşeyip arkasındakini söken yılan trenler; kol, direksiyon ve bırakınca yerinde kalan çark."
+      },
+      "en": {
+        "t": "Trains you drive yourself",
+        "d": "Serpent trains that lay track ahead and tear it up behind; throttle, wheel and a wheel that stays where you leave it."
+      }
+    },
+    {
+      "id": "train-combat",
+      "status": "done",
+      "tr": {
+        "t": "Trenden trene çatışma",
+        "d": "Tren canı, çarpışma, nitrogliserin, kazana atış, tamir ve rakip treni çalmak."
+      },
+      "en": {
+        "t": "Train-to-train combat",
+        "d": "Train health, collisions, nitroglycerin, boiler shots, repairs and stealing a rival's train."
+      }
+    },
+    {
+      "id": "extraction",
+      "status": "done",
+      "tr": {
+        "t": "Köprülerden extract",
+        "d": "Vadiyle çevrili çember harita; iki köprüden yaya ya da trenle kaç."
+      },
+      "en": {
+        "t": "Extract over the bridges",
+        "d": "A ring map surrounded by a valley; escape across two bridges on foot or by train."
+      }
+    },
+    {
+      "id": "loot",
+      "status": "done",
+      "tr": {
+        "t": "Loot ekonomisi",
+        "d": "Sandıklar, dükkanlar, banka kasası ve onlarca değerli eşya."
+      },
+      "en": {
+        "t": "Loot economy",
+        "d": "Crates, stores, the bank vault and dozens of valuables."
+      }
+    },
+    {
+      "id": "settlement",
+      "status": "done",
+      "tr": {
+        "t": "Settlement",
+        "d": "Ganimetini sat, depola, bir sonraki soyguna hazırlan."
+      },
+      "en": {
+        "t": "The Settlement",
+        "d": "Sell your loot, stash it, gear up for the next heist."
+      }
+    },
+    {
+      "id": "voice",
+      "status": "done",
+      "tr": {
+        "t": "Sesli sohbet, TR ve EN",
+        "d": "Oyun içi ses ve iki dil desteği."
+      },
+      "en": {
+        "t": "Voice chat, Turkish and English",
+        "d": "In-game voice and two languages."
+      }
+    },
+    {
+      "id": "new-look",
+      "status": "now",
+      "tr": {
+        "t": "Yeni görünüm",
+        "d": "Çizgi roman western stili, kızıl fırtına gökyüzü ve yeni karakterler."
+      },
+      "en": {
+        "t": "The new look",
+        "d": "Comic-book western style, a blood-red storm sky and new characters."
+      }
+    },
+    {
+      "id": "gunfeel",
+      "status": "now",
+      "tr": {
+        "t": "Silah hissi",
+        "d": "Her atış tok, her isabet net; hızla giden bir trenin üstünde bile."
+      },
+      "en": {
+        "t": "Gun feel",
+        "d": "Every shot punchy, every hit clear, even on top of a speeding train."
+      }
+    },
+    {
+      "id": "depot",
+      "status": "next",
+      "tr": {
+        "t": "Tren Depot'su",
+        "d": "Trenini modül modül kur: gatling, kum torbası, projektör. Ağırlık hızını belirler."
+      },
+      "en": {
+        "t": "The Train Depot",
+        "d": "Build your train module by module: gatling, sandbags, searchlight. Weight sets your speed."
+      }
+    },
+    {
+      "id": "expedition",
+      "status": "next",
+      "tr": {
+        "t": "Seferler",
+        "d": "Bölge ve harita seç, gear'ını trene yükle, yola çık."
+      },
+      "en": {
+        "t": "Expeditions",
+        "d": "Pick a region and map, load your gear onto the train, ride out."
+      }
+    },
+    {
+      "id": "storm",
+      "status": "next",
+      "tr": {
+        "t": "Toz fırtınası",
+        "d": "Maçın sonunda vadiden gelen fırtına; köprüye yetişemeyen kalır."
+      },
+      "en": {
+        "t": "The dust storm",
+        "d": "A storm rolls in from the valley at the end of each match; whoever misses the bridge stays behind."
+      }
+    },
+    {
+      "id": "fp-anim",
+      "status": "next",
+      "tr": {
+        "t": "Silah animasyonları",
+        "d": "Kollu tüfek, revolver silindiri ve çift namlu için yeni birinci şahıs animasyonları."
+      },
+      "en": {
+        "t": "Weapon animations",
+        "d": "New first-person animations for the lever rifle, revolver cylinder and coach gun."
+      }
+    },
+    {
+      "id": "interiors",
+      "status": "next",
+      "tr": {
+        "t": "Gezilebilir binalar",
+        "d": "Saloon, banka ve otelin içleri."
+      },
+      "en": {
+        "t": "Walkable buildings",
+        "d": "Interiors for the saloon, bank and hotel."
+      }
+    },
+    {
+      "id": "steam",
+      "status": "next",
+      "tr": {
+        "t": "Steam sayfası",
+        "d": "İstek listesine ekleyebileceğin mağaza sayfası ve ilk trailer."
+      },
+      "en": {
+        "t": "Steam page",
+        "d": "A store page to wishlist and the first trailer."
+      }
+    },
+    {
+      "id": "servers",
+      "status": "later",
+      "tr": {
+        "t": "Sunucular ve eşleştirme",
+        "d": "Önce Avrupa'da kendi sunucularımız, matchmaking ve party."
+      },
+      "en": {
+        "t": "Servers and matchmaking",
+        "d": "Our own servers, starting in Europe, with matchmaking and parties."
+      }
+    },
+    {
+      "id": "tech-tree",
+      "status": "later",
+      "tr": {
+        "t": "Tech Tree ve sezonlar",
+        "d": "Yeni modüllerin ve eşyaların kilidini aç; sezonluk ilerleme."
+      },
+      "en": {
+        "t": "Tech tree and seasons",
+        "d": "Unlock new modules and items; seasonal progression."
+      }
+    },
+    {
+      "id": "night",
+      "status": "later",
+      "tr": {
+        "t": "Gece seferleri",
+        "d": "Fenerle oynanan, daha riskli ve daha kazançlı seferler."
+      },
+      "en": {
+        "t": "Night expeditions",
+        "d": "Lantern-lit runs with more risk and more reward."
+      }
+    }
+  ]
+}

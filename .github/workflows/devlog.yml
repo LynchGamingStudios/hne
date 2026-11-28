@@ -1,0 +1,32 @@
+# Drafts devlog entries from new HNE-Playtest releases and opens a PR for approval.
+# Merging the PR publishes the entry (the Pages workflow deploys on push to main).
+name: Devlog from releases
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [playtest-released]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/devlog.mjs
+        env:
+          PLAYTEST_REPO: ${{ vars.PLAYTEST_REPO }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: devlog/auto
+          commit-message: "Devlog: draft entries from new playtest releases"
+          title: "Devlog: new entries to review"
+          body: "Drafted from HNE-Playtest release notes. Edit the wording in data/devlog.json if needed, then merge to publish."
+          add-paths: data/devlog.json

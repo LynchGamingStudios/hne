@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High Noon Express</title>
+<meta name="description" content="High Noon Express: a multiplayer western train extraction shooter by LynchGaming.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a game's official site, an illustrated poster with a working roadmap
+   IDEA a frontier railroad poster and timetable: the roadmap is a rail line with stations
+   PICTURE full-bleed playtest frame under a blood-red storm, then a carousel of frames
+   COLOUR storm red #5a1420, sand, saddle-brown ink, lantern orange accent
+   TYPE Alfa Slab One (the game's UI font) + Work Sans
+   LAYOUT sticky nav, poster hero, four pillars, gallery, roadmap timetable, devlog, studio band, footer; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f1d9a8,#170b0d);--panel:light-dark(#f8e9c8,#24121a);--ink:light-dark(#2a170f,#f2dcb0);--mute:light-dark(#6b4f3a,#b9a080);--line:light-dark(#d2b07a,#43262c);--storm:#5a1420;--cream:#f6e3bf;--lamp:#e08a2c;--red:light-dark(#b01f2e,#ff6470)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px)}
+h3{font-size:20px}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.8vw,19px);color:var(--mute);max-width:62ch;margin-top:12px}
+nav{position:sticky;top:0;z-index:20;background:rgba(26,8,12,.92);backdrop-filter:blur(6px);color:var(--cream);border-bottom:1px solid rgba(246,227,191,.15)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;padding-inline:max(5vw,16px);max-width:none}
+.brand{font-family:"Alfa Slab One",serif;font-size:20px;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--lamp)}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:8px;white-space:nowrap;flex:none}
+.links a:hover{background:rgba(246,227,191,.1)}
+.lang{display:flex;border:1px solid rgba(246,227,191,.35);border-radius:999px;overflow:hidden;flex:none}
+.lang button{font:600 14px "Work Sans",sans-serif;color:var(--cream);background:none;border:0;min-width:44px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--cream);color:var(--storm)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.hero{position:relative;min-height:min(88svh,860px);display:grid;align-items:end;color:var(--cream);background:#1a080c}
+.hero .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.vctl{position:absolute;z-index:2;right:max(5vw,16px);bottom:clamp(36px,6vw,72px);display:flex;gap:10px}
+.vctl button{min-width:44px;height:44px;padding:0 14px;font:600 14px "Work Sans",sans-serif;background:rgba(20,6,9,.55);color:var(--cream);border-radius:999px;border:2px solid var(--cream);cursor:pointer}
+.vctl #snd[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:#22090e}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,6,9,.94) 0%,rgba(20,6,9,.55) 38%,rgba(20,6,9,0) 70%),linear-gradient(90deg,rgba(20,6,9,.55) 0%,rgba(20,6,9,0) 55%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(36px,6vw,72px)}
+.hero h1{font-size:clamp(52px,10vw,124px);line-height:.95;text-shadow:0 4px 0 #3a0c14}
+.tagline{font-family:"Alfa Slab One",serif;color:var(--lamp);font-size:clamp(22px,3vw,32px);margin-top:10px}
+.pitch{font-size:clamp(17px,2vw,21px);max-width:44ch;margin-top:14px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;font:600 16px "Work Sans",sans-serif;text-decoration:none;border:2px solid var(--cream);cursor:pointer}
+.btn.solid{background:var(--lamp);border-color:var(--lamp);color:#22090e}
+.btn.ghost{background:rgba(20,6,9,.4);color:var(--cream)}
+.btn[aria-disabled=true]{opacity:.7;cursor:default}
+.chip{display:inline-block;font-size:13px;line-height:1.35;padding:4px 10px;border-radius:999px;background:rgba(20,6,9,.7);color:var(--cream);border:1px solid rgba(246,227,191,.3)}
+.hero .chip{position:absolute;right:max(5vw,16px);top:18px;z-index:1;max-width:min(360px,70vw)}
+.loop{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.loop::before{content:"";position:absolute;left:24px;right:24px;top:23px;height:3px;background:var(--ink);box-shadow:0 11px 0 var(--ink)}
+.step{position:relative;z-index:1}
+.step .n{width:56px;height:56px;border-radius:50%;background:var(--storm);color:var(--cream);display:grid;place-items:center;font-family:"Alfa Slab One",serif;font-size:15px;border:4px solid var(--bg);box-shadow:0 0 0 3px var(--ink)}
+.step:last-child .n{background:var(--lamp);color:#22090e}
+.step b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:clamp(22px,2.6vw,30px);margin-top:14px;line-height:1.1}
+.step p{color:var(--mute);font-size:15px;margin-top:4px}
+.risk{margin-top:26px;font-weight:600;font-size:clamp(17px,2vw,20px);padding:14px 18px;border-left:5px solid var(--red);background:var(--panel);border-radius:0 10px 10px 0}
+.twist{margin-top:clamp(48px,7vw,80px)}
+.vs{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}
+.vs th,.vs td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.vs thead th{font-family:"Alfa Slab One",serif;font-weight:400;font-size:18px}
+.vs thead th:last-child{color:var(--red)}
+.vs tbody th{font-weight:600;color:var(--mute);font-size:14px;width:26%}
+.vs td:last-child{font-weight:600;background:var(--panel)}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:34px}
+.pillar{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pillar .ph{position:relative;aspect-ratio:16/10;background:#2a1014}
+.pillar .ph img{width:100%;height:100%;object-fit:cover}
+.pillar .ph .chip{position:absolute;left:10px;bottom:10px}
+.pillar div.tx{padding:16px 18px 20px}
+.pillar p{color:var(--mute);font-size:15px;margin-top:8px}
+.gal{background:#1a080c;color:var(--cream)}
+.gal .lead{color:#cdb48f}
+.gtop{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--cream);background:none;color:var(--cream);font-size:22px;cursor:pointer}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:10px;scrollbar-width:thin}
+.reel figure{flex:none;width:min(84vw,880px);margin:0;scroll-snap-align:start}
+.reel img{width:100%;aspect-ratio:1424/988;object-fit:cover;border-radius:12px}
+.reel figcaption{font-size:15px;color:#cdb48f;margin-top:10px}
+.gal .chip{margin-top:16px}
+.rails{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.rails::before{content:"";position:absolute;left:0;right:0;top:15px;height:12px;background:repeating-linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 18px);opacity:.3}
+.rails::after{content:"";position:absolute;left:0;right:0;top:14px;height:3px;background:var(--ink);box-shadow:0 11px 0 var(--ink)}
+.col{position:relative;z-index:1}
+.col .stop{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.col .dot{flex:none;width:42px;height:42px;border-radius:50%;background:var(--bg);border:4px solid var(--ink);display:grid;place-items:center}
+.col .dot i{width:18px;height:18px;border-radius:50%}
+.col.done .dot i{background:var(--ink)}
+.col.now .dot{border-color:var(--lamp)}.col.now .dot i{background:var(--lamp)}
+.col.next .dot i{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);border:2px solid var(--ink)}
+.col.later .dot{border-style:dashed}
+.col h3{font-size:22px;background:var(--bg);padding-right:8px}
+.col h3 small{display:block;font:500 14px "Work Sans",sans-serif;color:var(--mute);margin-top:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.col.now .card{border-left:5px solid var(--lamp)}
+.card b{display:block;font-weight:600;line-height:1.3}
+.card p{font-size:14px;color:var(--mute);margin-top:4px;line-height:1.45}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.logs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:32px}
+.log{border-top:4px solid var(--storm);padding-top:14px}
+.log time{font-family:"Alfa Slab One",serif;font-size:15px;color:var(--red)}
+.log h3{margin-top:6px}
+.log p{color:var(--mute);font-size:15px;margin-top:8px}
+.log code{font-size:13px;color:var(--mute)}
+.studio{background:var(--storm);color:var(--cream);background-image:radial-gradient(90% 120% at 100% 0%,#86202f 0%,transparent 55%)}
+.studio .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.studio .lead{color:#efd2ad}
+.roles{list-style:none;margin:20px 0 0;padding:0}
+.roles li{padding:14px 0;border-top:1px solid rgba(246,227,191,.25);display:flex;justify-content:space-between;gap:16px}
+.roles li span{color:#efd2ad;font-size:15px;text-align:right}
+.wanted{background:rgba(20,6,9,.35);border:1px solid rgba(246,227,191,.25);border-radius:14px;padding:22px}
+.wanted h3{font-size:22px}
+.wanted ul{margin:12px 0 0;padding-left:20px}
+.wanted li{margin:6px 0}
+footer{background:#14070a;color:#cdb48f;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.err{color:var(--red);font-size:15px}
+@media(max-width:900px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop::before{display:none}.vctl{top:88px;bottom:auto}.rails{grid-template-columns:repeat(2,minmax(0,1fr))}.rails::before,.rails::after{display:none}.studio .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links{display:none}.rails{grid-template-columns:minmax(0,1fr)}.hero .chip{top:auto;bottom:12px;right:16px;left:16px;max-width:none;font-size:12px}.hero .wrap{padding-bottom:72px}.vctl{top:12px;bottom:auto;right:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Lynch<span>Gaming</span></a>
+    <div class="links">
+      <a href="#game" data-i="nav.game">Oyun</a>
+      <a href="#media" data-i="nav.media">Görüntüler</a>
+      <a href="#roadmap" data-i="nav.roadmap">Yol haritası</a>
+      <a href="#devlog" data-i="nav.devlog">Devlog</a>
+      <a href="#studio" data-i="nav.studio">Stüdyo</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-tr" data-l="tr" aria-pressed="true">TR</button>
+      <button type="button" id="lang-en" data-l="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <video id="bgv" class="bgv" loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true"><source src="media/hero.mp4" type="video/mp4"></video>
+  <div class="vctl"><button type="button" id="snd" aria-pressed="true" data-i="snd.off">Sesi kapat</button><button type="button" id="vtoggle" aria-pressed="false" aria-label="Pause background video">&#10073;&#10073;</button></div>
+  <span class="chip" data-i="concept">Playtest görüntüsü; gökyüzü ve efektler AI ile eklenmiş konsepttir.</span>
+  <div class="wrap">
+    <h1>High Noon Express</h1>
+    <p class="tagline">Escape from Texas.</p>
+    <p class="pitch" data-i="hero.pitch">Western temalı, çok oyunculu tren extraction shooter. Trenini sür, kasabayı soy, fırtına gelmeden köprüden kaç.</p>
+    <div class="ctas">
+      <a class="btn solid" href="#roadmap" data-i="hero.cta1">Yol haritası</a>
+      <a class="btn ghost" aria-disabled="true" data-i="hero.cta2">Steam istek listesi (yakında)</a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="game">
+  <div class="wrap">
+    <h2 data-i="game.h">Extraction shooter nedir?</h2>
+    <p class="lead" data-i="game.p">Haritaya gir, ganimeti kap, sağ çık. Çıkamazsan hepsi gider.</p>
+    <div class="loop" id="loop"></div>
+    <p class="risk" data-i="game.risk">Ölürsen taşıdığın her şeyi kaybedersin. Bu yüzden her kaçış bir zafer.</p>
+    <div class="twist">
+      <h2 data-i="twist.h">High Noon Express'te kaçış biletin bir tren</h2>
+      <div class="scroll"><table class="vs" id="vs"></table></div>
+    </div>
+    <div class="pillars" id="pillars"></div>
+  </div>
+</section>
+
+<section class="band gal" id="media">
+  <div class="wrap">
+    <div class="gtop">
+      <div><h2 data-i="media.h">Playtest'ten kareler</h2><p class="lead" data-i="media.p">Kasım 2026 playtest görüntüleri. Oyun her hafta değişiyor.</p></div>
+      <div class="arrows"><button type="button" id="prev" aria-label="Previous">&#8592;</button><button type="button" id="next" aria-label="Next">&#8594;</button></div>
+    </div>
+    <div class="reel" id="reel" tabindex="0" aria-label="Screenshots"></div>
+    <span class="chip" data-i="concept">Playtest görüntüsü; gökyüzü ve efektler AI ile eklenmiş konsepttir.</span>
+  </div>
+</section>
+
+<section class="band" id="roadmap">
+  <div class="wrap">
+    <h2 data-i="road.h">Yol haritası</h2>
+    <p class="lead" data-i="road.p">Ne oynanabilir, üzerinde ne çalışıyoruz, sırada ne var. Tarih vermiyoruz; sıra önceliği gösteriyor.</p>
+    <div class="rails" id="rails"></div>
+    <p class="note" id="updated"></p>
+  </div>
+</section>
+
+<section class="band" id="devlog" style="background:var(--panel);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2 data-i="log.h">Devlog</h2>
+    <p class="lead" data-i="log.p">Her playtest build'iyle birlikte kısa bir not.</p>
+    <div class="logs" id="logs"></div>
+  </div>
+</section>
+
+<section class="band studio" id="studio">
+  <div class="wrap grid">
+    <div>
+      <h2>LynchGaming</h2>
+      <p class="lead" data-i="studio.p">Boş vakitlerinde oyun yapan küçük, bağımsız bir ekibiz. High Noon Express ilk oyunumuz; her şeyi playtest'lerde arkadaşlarımızla deneyerek kuruyoruz.</p>
+      <ul class="roles">
+        <li><b data-i="role.1">Kurucu</b><span data-i="role.1d">sistemler ve oyun tasarımı</span></li>
+        <li><b data-i="role.2">Sanat yönetmeni</b><span data-i="role.2d">görünüm, modeller, trenler</span></li>
+      </ul>
+    </div>
+    <div class="wanted">
+      <h3 data-i="want.h">Ekibe katıl</h3>
+      <p data-i="want.p">Şu rollere göz kulak oluyoruz:</p>
+      <ul>
+        <li data-i="want.1">Teknik sanatçı (shader, VFX, Unity)</li>
+        <li data-i="want.2">Animatör (birinci şahıs silah animasyonları)</li>
+        <li data-i="want.3">Backend ve ağ geliştiricisi</li>
+      </ul>
+      <p style="margin-top:14px;font-size:15px;color:#efd2ad" data-i="want.c">İletişim adresi ve Discord yakında burada.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap"><span>© 2026 LynchGaming</span><span data-i="foot">High Noon Express geliştirme aşamasında; gördüğün her şey değişebilir.</span></div>
+</footer>
+
+<script>
+{
+const T={
+ tr:{'nav.game':'Oyun','nav.media':'Görüntüler','nav.roadmap':'Yol haritası','nav.devlog':'Devlog','nav.studio':'Stüdyo',concept:'Playtest görüntüsü; gökyüzü ve efektler AI ile eklenmiş konsepttir.','hero.pitch':'Western temalı, çok oyunculu tren extraction shooter. Trenini sür, kasabayı soy, fırtına gelmeden köprüden kaç.','hero.cta1':'Yol haritası','hero.cta2':'Steam istek listesi (yakında)','game.h':'Extraction shooter nedir?','game.p':'Haritaya gir, ganimeti kap, sağ çık. Çıkamazsan hepsi gider.','game.risk':'Ölürsen taşıdığın her şeyi kaybedersin. Bu yüzden her kaçış bir zafer.','twist.h':'High Noon Express\'te kaçış biletin bir tren','media.h':'Playtest\'ten kareler','media.p':'Kasım 2026 playtest görüntüleri. Oyun her hafta değişiyor.','road.h':'Yol haritası','road.p':'Ne oynanabilir, üzerinde ne çalışıyoruz, sırada ne var. Tarih vermiyoruz; sıra önceliği gösteriyor.','log.h':'Devlog','log.p':'Her playtest build\'iyle birlikte kısa bir not.','studio.p':'Boş vakitlerinde oyun yapan küçük, bağımsız bir ekibiz. High Noon Express ilk oyunumuz; her şeyi playtest\'lerde arkadaşlarımızla deneyerek kuruyoruz.','role.1':'Kurucu','role.1d':'sistemler ve oyun tasarımı','role.2':'Sanat yönetmeni','role.2d':'görünüm, modeller, trenler','want.h':'Ekibe katıl','want.p':'Şu rollere göz kulak oluyoruz:','want.1':'Teknik sanatçı (shader, VFX, Unity)','want.2':'Animatör (birinci şahıs silah animasyonları)','want.3':'Backend ve ağ geliştiricisi','want.c':'İletişim adresi ve Discord yakında burada.',foot:'High Noon Express geliştirme aşamasında; gördüğün her şey değişebilir.',updated:'Son güncelleme',concept_short:'Konsept','snd.on':'Sesi aç','snd.off':'Sesi kapat',err:'Veri yüklenemedi.'},
+ en:{'nav.game':'Game','nav.media':'Media','nav.roadmap':'Roadmap','nav.devlog':'Devlog','nav.studio':'Studio',concept:'Playtest footage; the sky and effects are an AI-made concept.','hero.pitch':'A multiplayer western train extraction shooter. Drive your train, rob the town, cross the bridge before the storm hits.','hero.cta1':'Roadmap','hero.cta2':'Steam wishlist (soon)','game.h':'What\'s an extraction shooter?','game.p':'Drop in, grab the loot, get out alive. Fail, and it\'s all gone.','game.risk':'Die and you lose everything you carry. That\'s why every escape feels like a win.','twist.h':'In High Noon Express, your ticket out is a train','media.h':'Frames from the playtest','media.p':'Playtest footage from November 2026. The game changes every week.','road.h':'Roadmap','road.p':'What you can play, what we\'re working on, what comes next. No dates; the order shows priority.','log.h':'Devlog','log.p':'A short note with every playtest build.','studio.p':'We\'re a small independent team making games in our spare time. High Noon Express is our first game, built by testing everything with friends in playtests.','role.1':'Founder','role.1d':'systems and game design','role.2':'Art director','role.2d':'look, models, trains','want.h':'Join the crew','want.p':'We\'re keeping an eye out for:','want.1':'Technical artist (shaders, VFX, Unity)','want.2':'Animator (first-person weapon animation)','want.3':'Backend and network developer','want.c':'Contact address and Discord coming here soon.',foot:'High Noon Express is in development; everything you see may change.',updated:'Last updated',concept_short:'Concept','snd.on':'Sound on','snd.off':'Sound off',err:'Could not load data.'}
+};
+const COLS={done:{tr:['Oynanabilir','playtest\'te var'],en:['Playable','in the playtest']},now:{tr:['Şimdi','üzerinde çalışıyoruz'],en:['Now','in the works']},next:{tr:['Sonra','sıradaki büyük adım'],en:['Next','the next big step']},later:{tr:['Daha sonra','ufukta'],en:['Later','on the horizon']}};
+const LOOP={tr:[['Gir','Donanımını seç, haritaya çık.'],['Topla','Ganimet, silah, değerli eşya.'],['Kaç','Süre dolmadan çıkışa ulaş.'],['Güçlen','Sat, yükselt, daha iddialı dön.']],en:[['Drop in','Pick your gear, hit the map.'],['Loot','Valuables, weapons, rare finds.'],['Escape','Reach the exit before time runs out.'],['Upgrade','Sell, upgrade, come back bolder.']]};
+const VS={tr:{h:['','Klasik extraction','High Noon Express'],r:[['Ganimetin','Sırt çantanda','Trenin vagonlarında'],['Kaçışın','Yürüyerek çıkış noktasına','Trenle, köprünün üstünden'],['Rakiplerin','Haritadaki oyuncular','Yan raydan ateş eden trenler de'],['Kaybedersen','Çantandakiler gider','Treni çalan, ganimetini de alır']]},en:{h:['','Classic extraction','High Noon Express'],r:[['Your loot','In your backpack','In your train\'s wagons'],['Your escape','On foot to an exit','By train, across the bridge'],['Your rivals','Players on the map','Trains firing from the next track too'],['If you lose','Your bag is gone','Whoever steals your train takes the loot']]}};
+const PILLARS=[
+ {img:'media/shot-5.jpg',tr:['Trenin senin kalen','Sür, çatısında savaş, rakibini çal.'],en:['Your train is your fortress','Drive it, fight on its roof, steal theirs.']},
+ {img:'media/shot-27.jpg',tr:['Kasabayı soy','Dükkanlar, sandıklar, banka kasası.'],en:['Rob the town','Stores, crates and the bank vault.']},
+ {img:'media/shot-24.jpg',tr:['Fırtınadan önce kaç','İki köprü, tek şans.'],en:['Beat the storm','Two bridges, one shot.']},
+ {img:'media/depot-concept.jpg',concept:true,tr:['Trenini kur','Gatling, zırh, projektör: senin trenin, senin tarzın.'],en:['Build your train','Gatling, armor, searchlight: your train, your style.']}
+];
+const SHOTS=[
+ ['media/hero.jpg',['Ana cadde, çatıdan.','Main street, from the rooftops.']],
+ ['media/shot-24.jpg',['Serap, tren ve fırtına.','A mirage, a train and the storm.']],
+ ['media/shot-20.jpg',['Lokomotif yanından geçerken.','The locomotive rolling past.']],
+ ['media/shot-5.jpg',['Rakip trenin çatısına bakarken.','Eyeing a rival on the train roof.']],
+ ['media/shot-27.jpg',['Kilise önünde çatışma.','A shootout by the church.']],
+ ['media/shot-34.jpg',['Yakın mesafe, kollu tüfek.','Close quarters with the lever rifle.']],
+ ['media/shot-14.jpg',['Vagonlar boyunca.','Down the length of the wagons.']]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='tr';
+try{const s=localStorage.getItem('hne-lang');if(s==='tr'||s==='en')lang=s;else if(!(navigator.language||'').toLowerCase().startsWith('tr'))lang='en';}catch(e){}
+let road=null,logs=null,loadErr=false;
+const L=k=>T[lang][k];
+function render(){
+  const i=lang==='tr'?0:1;
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(el=>{const t=T[lang][el.dataset.i];if(t)el.textContent=t;});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  document.getElementById('pillars').innerHTML=PILLARS.map(p=>`<article class="pillar"><div class="ph"><img src="${p.img}" alt="" loading="lazy">${p.concept?`<span class="chip">${esc(L('concept_short'))}</span>`:''}</div><div class="tx"><h3>${esc(p[lang][0])}</h3><p>${esc(p[lang][1])}</p></div></article>`).join('');
+  document.getElementById('loop').innerHTML=LOOP[lang].map((x,k)=>`<div class="step"><span class="n">${k===3?'&#8635;':k+1}</span><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('');
+  const vs=VS[lang];document.getElementById('vs').innerHTML=`<thead><tr>${vs.h.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${vs.r.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>`;
+  document.getElementById('reel').innerHTML=SHOTS.map(s=>`<figure><img src="${s[0]}" alt="${esc(s[1][i])}" loading="lazy"><figcaption>${esc(s[1][i])}</figcaption></figure>`).join('');
+  const rails=document.getElementById('rails');
+  if(loadErr){rails.innerHTML=`<p class="err">${esc(L('err'))}</p>`;}
+  else if(road){
+    rails.innerHTML=Object.keys(COLS).map(k=>{const it=road.items.filter(x=>x.status===k);return `<div class="col ${k}"><div class="stop"><span class="dot"><i></i></span><h3>${esc(COLS[k][lang][0])}<small>${esc(COLS[k][lang][1])}</small></h3></div>${it.map(x=>`<div class="card"><b>${esc((x[lang]||x.en).t)}</b><p>${esc((x[lang]||x.en).d)}</p></div>`).join('')}</div>`;}).join('');
+    const d=new Date(road.updated+'T12:00:00');
+    document.getElementById('updated').textContent=`${L('updated')}: ${d.toLocaleDateString(lang==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'long',year:'numeric'})}`;
+  }
+  const lg=document.getElementById('logs');
+  if(logs){lg.innerHTML=logs.entries.map(e=>{const d=new Date(e.date+'T12:00:00');return `<article class="log"><time datetime="${esc(e.date)}">${esc(d.toLocaleDateString(lang==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'long',year:'numeric'}))}</time><h3>${esc((e[lang]||e.en).t)}</h3><p>${esc((e[lang]||e.en).d)}</p></article>`;}).join('');}
+  else if(loadErr){lg.innerHTML=`<p class="err">${esc(L('err'))}</p>`;}
+}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('hne-lang',lang);}catch(err){}render();});
+const reel=document.getElementById('reel');
+const step=dir=>{const f=reel.querySelector('figure');const w=f?f.getBoundingClientRect().width+16:600;reel.scrollBy({left:dir*w,behavior:'smooth'});};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
+const v=document.getElementById('bgv'),vt=document.getElementById('vtoggle'),snd=document.getElementById('snd');
+let userMuted=false;
+const syncSnd=()=>{snd.dataset.i=v.muted?'snd.on':'snd.off';snd.textContent=L(snd.dataset.i);snd.setAttribute('aria-pressed',String(!v.muted));};
+const setV=play=>{if(play){const p=v.play();if(p&&p.catch)p.catch(()=>{});}else{v.pause();}vt.innerHTML=play?'&#10073;&#10073;':'&#9654;';vt.setAttribute('aria-pressed',String(!play));vt.setAttribute('aria-label',play?'Pause background video':'Play background video');};
+const unlock=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#snd'))return;if(!userMuted&&v.muted){v.muted=false;syncSnd();}['pointerdown','keydown','touchend'].forEach(ev=>removeEventListener(ev,unlock,true));};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){v.muted=true;setV(false);}
+else{
+  v.muted=false;
+  const p=v.play();
+  if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{});syncSnd();['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,unlock,true));});
+}
+vt.addEventListener('click',()=>setV(v.paused));
+snd.addEventListener('click',e=>{e.stopPropagation();v.muted=!v.muted;userMuted=v.muted;if(!v.muted&&v.paused)setV(true);syncSnd();});
+render();
+Promise.all([fetch('data/roadmap.json').then(r=>{if(!r.ok)throw 0;return r.json();}),fetch('data/devlog.json').then(r=>{if(!r.ok)throw 0;return r.json();})])
+  .then(([a,b])=>{road=a;logs=b;render();})
+  .catch(()=>{loadErr=true;render();});
+}
+</script>
+</body>
+</html>
