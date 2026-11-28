@@ -18,7 +18,8 @@ if (!gh.ok) throw new Error(`GitHub API ${gh.status}`);
 const releases = (await gh.json()).filter(r => !r.draft && !(r.body || "").includes("<!-- no-devlog -->"));
 
 const log = JSON.parse(await readFile(file, "utf8"));
-const known = new Set(log.entries.map(e => e.tag));
+const skipped = log.skipped || []; // releases already judged as nothing for players
+const known = new Set([...log.entries.map(e => e.tag), ...skipped]);
 const fresh = releases.filter(r => !known.has(r.tag_name)).reverse();
 if (!fresh.length) { console.log("No new releases."); process.exit(0); }
 
@@ -30,6 +31,7 @@ write one line about the game feeling smoother and set "skip": false only if the
 Return ONLY JSON: {"skip": boolean, "tr": {"t": "max 5 words", "d": "max 22 words"}, "en": {"t": "max 5 words", "d": "max 22 words"}}.
 Turkish must be natural Turkish, not a translation of the English.`;
 
+let added = 0;
 for (const r of fresh) {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -42,10 +44,17 @@ for (const r of fresh) {
   if (!res.ok) throw new Error(`Anthropic API ${res.status}: ${await res.text()}`);
   const text = (await res.json()).content.map(c => c.text || "").join("");
   const out = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
-  if (out.skip) { console.log(`Skipped ${r.tag_name}`); continue; }
+  if (out.skip) { skipped.push(r.tag_name); console.log(`Skipped ${r.tag_name}`); continue; }
+  added++;
   log.entries.unshift({ date: (r.published_at || r.created_at).slice(0, 10), tag: r.tag_name, tr: out.tr, en: out.en });
   console.log(`Added ${r.tag_name}: ${out.en.t}`);
 }
 
+// The file is written only when an entry was added (the workflow then opens a PR); skips found on the way are kept
+// in the same PR. With nothing added nothing is written and no PR opens; a skipped release is asked again next run.
+if (!added) { console.log("No new entries."); process.exit(0); }
 log.entries = log.entries.slice(0, 12);
-await writeFile(file, JSON.stringify(log, null, 2) + "\n");
+log.skipped = skipped.slice(-50);
+// One entry per line, like the hand-written file, so the PR diff shows only the new lines.
+const body = log.entries.map(e => "    " + JSON.stringify(e)).join(",\n");
+await writeFile(file, `{\n  "entries": [\n${body}\n  ],\n  "skipped": ${JSON.stringify(log.skipped)}\n}\n`);
