@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-30",
   "items": [
     {
       "id": "serpent-trains",
@@ -54,11 +54,23 @@
       "status": "done",
       "tr": {
         "t": "Settlement",
-        "d": "Ganimetini sat, depola, bir sonraki soyguna hazırlan."
+        "d": "İstasyonda karakterin ve trenin seni bekler; ganimetini sat, depola, sonraki soyguna hazırlan."
       },
       "en": {
         "t": "The Settlement",
-        "d": "Sell your loot, stash it, gear up for the next heist."
+        "d": "Your outlaw and your train wait at the Station; sell your loot, stash it, gear up for the next heist."
+      }
+    },
+    {
+      "id": "gang",
+      "status": "done",
+      "tr": {
+        "t": "Çeteyle soygun",
+        "d": "Üç kişilik çete kur, tek trene bin, direksiyona sırayla geç; ganimet vuruşa göre paylaşılır."
+      },
+      "en": {
+        "t": "Ride as a gang",
+        "d": "Form a gang of three, share one train, take turns at the wheel; the loot is split by kills."
       }
     },
     {
@@ -99,7 +111,7 @@
     },
     {
       "id": "depot",
-      "status": "next",
+      "status": "now",
       "tr": {
         "t": "Tren Depot'su",
         "d": "Trenini modül modül kur: gatling, kum torbası, projektör. Ağırlık hızını belirler."
@@ -114,11 +126,11 @@
       "status": "next",
       "tr": {
         "t": "Seferler",
-        "d": "Bölge ve harita seç, gear'ını trene yükle, yola çık."
+        "d": "İstasyondan seferini planla, haritanı seç, çetenle yola çık."
       },
       "en": {
         "t": "Expeditions",
-        "d": "Pick a region and map, load your gear onto the train, ride out."
+        "d": "Plan your run at the Station, pick your map, ride out with your gang."
       }
     },
     {
@@ -174,11 +186,11 @@
       "status": "later",
       "tr": {
         "t": "Sunucular ve eşleştirme",
-        "d": "Önce Avrupa'da kendi sunucularımız, matchmaking ve party."
+        "d": "Önce Avrupa'da kendi sunucularımız ve eşleştirme."
       },
       "en": {
         "t": "Servers and matchmaking",
-        "d": "Our own servers, starting in Europe, with matchmaking and parties."
+        "d": "Our own servers, starting in Europe, with matchmaking."
       }
     },
     {
