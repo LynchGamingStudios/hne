@@ -1,4 +1,5 @@
-# Drafts devlog entries from new HNE-Playtest releases and opens a PR for approval.
+# Drafts devlog entries (at most one per day) from new HNE-Playtest releases and opens a PR for approval.
+# Rules: docs/devlog-rules.md in the game repo; the prompt is in scripts/devlog.mjs.
 # Merging the PR publishes the entry (the Pages workflow deploys on push to main).
 name: Devlog from releases
 on:
@@ -28,5 +29,8 @@ jobs:
           branch: devlog/auto
           commit-message: "Devlog: draft entries from new playtest releases"
           title: "Devlog: new entries to review"
-          body: "Drafted from HNE-Playtest release notes. Edit the wording in data/devlog.json if needed, then merge to publish."
-          add-paths: data/devlog.json
+          body: "Drafted from the What's new lines of HNE-Playtest releases (one entry per day). Edit the wording in data/devlog.json if needed, then merge to publish. Skipped releases are listed in data/devlog-skipped.json."
+          add-paths: |
+            data/devlog.json
+            data/devlog-skipped.json
+            media/devlog
