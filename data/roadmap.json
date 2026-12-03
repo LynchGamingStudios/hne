@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-03",
   "items": [
     {
       "id": "serpent-trains",
@@ -86,15 +86,39 @@
       }
     },
     {
+      "id": "expedition",
+      "status": "done",
+      "tr": {
+        "t": "Seferler",
+        "d": "İstasyondan seferini planla, çantanı hazırla, çetenle yola çık."
+      },
+      "en": {
+        "t": "Expeditions",
+        "d": "Plan your run at the Station, pack your bag, ride out with your gang."
+      }
+    },
+    {
+      "id": "sound",
+      "status": "done",
+      "tr": {
+        "t": "Ses ve atmosfer",
+        "d": "Vagonun içinde rüzgâr kısılır, tünelde dünya daralır; silahlar konuşunca müzik geri çekilir."
+      },
+      "en": {
+        "t": "Sound and atmosphere",
+        "d": "Wind drops inside the wagon, the tunnel closes in around you, and the music steps back when the guns speak."
+      }
+    },
+    {
       "id": "new-look",
       "status": "now",
       "tr": {
         "t": "Yeni görünüm",
-        "d": "Çizgi roman western stili, kızıl fırtına gökyüzü ve yeni karakterler."
+        "d": "Çizgi roman western stili, el boyaması dokular ve ara sıra gökyüzünü kana boyayan bir tutulma."
       },
       "en": {
         "t": "The new look",
-        "d": "Comic-book western style, a blood-red storm sky and new characters."
+        "d": "Comic-book western style, hand-painted textures and an eclipse that now and then turns the sky blood-red."
       }
     },
     {
@@ -122,15 +146,15 @@
       }
     },
     {
-      "id": "expedition",
-      "status": "next",
+      "id": "big-map",
+      "status": "now",
       "tr": {
-        "t": "Seferler",
-        "d": "İstasyondan seferini planla, haritanı seç, çetenle yola çık."
+        "t": "Kasabadan kasabaya",
+        "d": "Birden fazla kasabası olan büyük bir harita: aralarında uzun tren yolculukları ve birden fazla çıkış noktası."
       },
       "en": {
-        "t": "Expeditions",
-        "d": "Plan your run at the Station, pick your map, ride out with your gang."
+        "t": "Town to town",
+        "d": "One big map with many towns, long train rides between them and several ways out."
       }
     },
     {
