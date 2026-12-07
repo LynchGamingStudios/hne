@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-07",
   "items": [
     {
       "id": "serpent-trains",
@@ -29,12 +29,12 @@
       "id": "extraction",
       "status": "done",
       "tr": {
-        "t": "Köprülerden extract",
-        "d": "Vadiyle çevrili çember harita; iki köprüden yaya ya da trenle kaç."
+        "t": "Telgraf direğinden extract",
+        "d": "Telgraf direğini çağır, sayaç bitene kadar dayan; toprak yarılınca alandaki trenler ve oyuncular çıkar."
       },
       "en": {
-        "t": "Extract over the bridges",
-        "d": "A ring map surrounded by a valley; escape across two bridges on foot or by train."
+        "t": "Extract at a Telegraph Post",
+        "d": "Call the post and hold out; when the ground splits, every train and outlaw in its area gets out."
       }
     },
     {
@@ -110,6 +110,30 @@
       }
     },
     {
+      "id": "depot",
+      "status": "done",
+      "tr": {
+        "t": "Tren Depot'su",
+        "d": "Trenini modül modül kur: gatling, kum torbası, projektör. Ağırlık hızını belirler."
+      },
+      "en": {
+        "t": "The Train Depot",
+        "d": "Build your train module by module: gatling, sandbags, searchlight. Weight sets your speed."
+      }
+    },
+    {
+      "id": "big-map",
+      "status": "done",
+      "tr": {
+        "t": "Kasabadan kasabaya",
+        "d": "Birden fazla kasabası olan büyük bir harita: aralarında uzun tren yolculukları ve birden fazla çıkış noktası."
+      },
+      "en": {
+        "t": "Town to town",
+        "d": "One big map with many towns, long train rides between them and several ways out."
+      }
+    },
+    {
       "id": "new-look",
       "status": "now",
       "tr": {
@@ -131,30 +155,6 @@
       "en": {
         "t": "Gun feel",
         "d": "Every shot punchy, every hit clear, even on top of a speeding train."
-      }
-    },
-    {
-      "id": "depot",
-      "status": "now",
-      "tr": {
-        "t": "Tren Depot'su",
-        "d": "Trenini modül modül kur: gatling, kum torbası, projektör. Ağırlık hızını belirler."
-      },
-      "en": {
-        "t": "The Train Depot",
-        "d": "Build your train module by module: gatling, sandbags, searchlight. Weight sets your speed."
-      }
-    },
-    {
-      "id": "big-map",
-      "status": "now",
-      "tr": {
-        "t": "Kasabadan kasabaya",
-        "d": "Birden fazla kasabası olan büyük bir harita: aralarında uzun tren yolculukları ve birden fazla çıkış noktası."
-      },
-      "en": {
-        "t": "Town to town",
-        "d": "One big map with many towns, long train rides between them and several ways out."
       }
     },
     {

@@ -11,7 +11,7 @@
 <style>
 /* VOICE occasion: a game's official site, an illustrated poster with a working roadmap
    IDEA a frontier railroad poster and timetable: the roadmap is a rail line with stations
-   PICTURE full-bleed playtest frame under a blood-red storm, then a carousel of frames
+   PICTURE full-bleed playtest screenshot, then a carousel of screenshots
    COLOUR storm red #5a1420, sand, saddle-brown ink, lantern orange accent
    TYPE Alfa Slab One (the game's UI font) + Work Sans
    LAYOUT sticky nav, poster hero, four pillars, gallery, roadmap timetable, devlog, studio band, footer; phone stacks */
@@ -42,13 +42,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;padding-inlin
 .lang button[aria-pressed=true]{background:var(--cream);color:var(--storm)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
 .hero{position:relative;min-height:min(88svh,860px);display:grid;align-items:end;color:var(--cream);background:#1a080c}
-.hero .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.vctl{position:absolute;z-index:2;right:max(5vw,16px);bottom:clamp(36px,6vw,72px);display:flex;gap:10px}
-.vctl button{min-width:44px;height:44px;padding:0 14px;font:600 14px "Work Sans",sans-serif;background:rgba(20,6,9,.55);color:var(--cream);border-radius:999px;border:2px solid var(--cream);cursor:pointer}
-.vctl #snd[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:#22090e}
-.vctl #snd.ask{animation:ask 1.2s ease-in-out infinite}
-@keyframes ask{50%{background:var(--lamp);color:#22090e;transform:scale(1.08)}}
-@media(prefers-reduced-motion:reduce){.vctl #snd.ask{animation:none}}
+.hero .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,6,9,.94) 0%,rgba(20,6,9,.55) 38%,rgba(20,6,9,0) 70%),linear-gradient(90deg,rgba(20,6,9,.55) 0%,rgba(20,6,9,0) 55%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(36px,6vw,72px)}
 .hero h1{font-size:clamp(52px,10vw,124px);line-height:.95;text-shadow:0 4px 0 #3a0c14}
@@ -78,8 +72,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--lamp);outline-offse
 .vs td:last-child{font-weight:600;background:var(--panel)}
 .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:34px}
 .pillar{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.pillar .ph{position:relative;aspect-ratio:16/10;background:#2a1014}
-.pillar .ph img{width:100%;height:100%;object-fit:cover}
+.pillar .ph{position:relative;aspect-ratio:16/9;background:#2a1014}
+.pillar .ph img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50%) 50%}
 .pillar .ph .chip{position:absolute;left:10px;bottom:10px}
 .pillar div.tx{padding:16px 18px 20px}
 .pillar p{color:var(--mute);font-size:15px;margin-top:8px}
@@ -90,7 +84,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--lamp);outline-offse
 .arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--cream);background:none;color:var(--cream);font-size:22px;cursor:pointer}
 .reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:26px;padding-bottom:10px;scrollbar-width:thin}
 .reel figure{flex:none;width:min(84vw,880px);margin:0;scroll-snap-align:start}
-.reel img{width:100%;aspect-ratio:1424/988;object-fit:cover;border-radius:12px}
+.reel img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#14070a;border-radius:12px}
 .reel figcaption{font-size:15px;color:#cdb48f;margin-top:10px}
 .gal .chip{margin-top:16px}
 .rails{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
@@ -136,8 +130,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--lamp);outline-offse
 footer{background:#14070a;color:#cdb48f;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .err{color:var(--red);font-size:15px}
-@media(max-width:900px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop::before{display:none}.vctl{top:88px;bottom:auto}.rails{grid-template-columns:repeat(2,minmax(0,1fr))}.rails::before,.rails::after{display:none}.studio .grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.links{display:none}.rails{grid-template-columns:minmax(0,1fr)}.hero .chip{top:auto;bottom:12px;right:16px;left:16px;max-width:none;font-size:12px}.hero .wrap{padding-bottom:72px}.vctl{top:12px;bottom:auto;right:16px}}
+@media(max-width:900px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop::before{display:none}.rails{grid-template-columns:repeat(2,minmax(0,1fr))}.rails::before,.rails::after{display:none}.studio .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links{display:none}.rails{grid-template-columns:minmax(0,1fr)}.hero .chip{top:auto;bottom:12px;right:16px;left:16px;max-width:none;font-size:12px}.hero .wrap{padding-bottom:72px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -161,13 +155,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </nav>
 
 <header class="hero" id="top">
-  <video id="bgv" class="bgv" loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true"><source src="media/hero.mp4" type="video/mp4"></video>
-  <div class="vctl"><button type="button" id="snd" aria-pressed="true" data-i="snd.off">Sesi kapat</button><button type="button" id="vtoggle" aria-pressed="false" aria-label="Pause background video">&#10073;&#10073;</button></div>
-  <span class="chip" data-i="concept">Playtest görüntüsü; gökyüzü ve efektler AI ile eklenmiş konsepttir.</span>
+  <img class="bgv" src="media/hero.jpg" alt="" fetchpriority="high">
   <div class="wrap">
     <h1>High Noon Express</h1>
     <p class="tagline">Escape from Texas.</p>
-    <p class="pitch" data-i="hero.pitch">Western temalı, çok oyunculu tren extraction shooter. Trenini sür, kasabayı soy, fırtına gelmeden köprüden kaç.</p>
+    <p class="pitch" data-i="hero.pitch">Western temalı, çok oyunculu tren extraction shooter. Trenini sür, kasabayı soy, telgraf direğini çağırıp kaç.</p>
     <div class="ctas">
       <a class="btn solid" href="#roadmap" data-i="hero.cta1">Yol haritası</a>
       <a class="btn ghost" aria-disabled="true" data-i="hero.cta2">Steam istek listesi (yakında)</a>
@@ -192,11 +184,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band gal" id="media">
   <div class="wrap">
     <div class="gtop">
-      <div><h2 data-i="media.h">Playtest'ten kareler</h2><p class="lead" data-i="media.p">Kasım 2026 playtest görüntüleri. Oyun her hafta değişiyor.</p></div>
+      <div><h2 data-i="media.h">Playtest'ten kareler</h2><p class="lead" data-i="media.p">Aralık 2026 playtest görüntüleri. Oyun her hafta değişiyor.</p></div>
       <div class="arrows"><button type="button" id="prev" aria-label="Previous">&#8592;</button><button type="button" id="next" aria-label="Next">&#8594;</button></div>
     </div>
     <div class="reel" id="reel" tabindex="0" aria-label="Screenshots"></div>
-    <span class="chip" data-i="concept">Playtest görüntüsü; gökyüzü ve efektler AI ile eklenmiş konsepttir.</span>
   </div>
 </section>
 
@@ -260,26 +251,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 {
 const T={
- tr:{'nav.game':'Oyun','nav.media':'Görüntüler','nav.roadmap':'Yol haritası','nav.devlog':'Devlog','nav.studio':'Stüdyo',concept:'Playtest görüntüsü; gökyüzü ve efektler AI ile eklenmiş konsepttir.','hero.pitch':'Western temalı, çok oyunculu tren extraction shooter. Trenini sür, kasabayı soy, fırtına gelmeden köprüden kaç.','hero.cta1':'Yol haritası','hero.cta2':'Steam istek listesi (yakında)','game.h':'Extraction shooter nedir?','game.p':'Haritaya gir, ganimeti kap, sağ çık. Çıkamazsan hepsi gider.','game.risk':'Ölürsen taşıdığın her şeyi kaybedersin. Bu yüzden her kaçış bir zafer.','twist.h':'High Noon Express\'te kaçış biletin bir tren','media.h':'Playtest\'ten kareler','media.p':'Kasım 2026 playtest görüntüleri. Oyun her hafta değişiyor.','road.h':'Yol haritası','road.p':'Ne oynanabilir, üzerinde ne çalışıyoruz, sırada ne var. Tarih vermiyoruz; sıra önceliği gösteriyor.','log.h':'Devlog','log.p':'Her playtest build\'iyle birlikte kısa bir not.','studio.p':'Boş vakitlerinde oyun yapan küçük, bağımsız bir ekibiz. High Noon Express ilk oyunumuz; her şeyi playtest\'lerde arkadaşlarımızla deneyerek kuruyoruz.','role.1d':'Kurucu ortak · sistemler ve oyun tasarımı','role.2d':'Kurucu ortak · görünüm, modeller, trenler','want.h':'Ekibe katıl','want.p':'Şu rollere göz kulak oluyoruz:','want.1':'Teknik sanatçı (shader, VFX, Unity)','want.2':'Animatör (birinci şahıs silah animasyonları)','want.3':'Backend ve ağ geliştiricisi','want.c':'İletişim adresi ve Discord yakında burada.','test.h':'Playtester\'lar','test.p':'Her build\'i bizimle deneyen ve oyunu daha iyi yapan arkadaşlarımız.',foot:'High Noon Express geliştirme aşamasında; gördüğün her şey değişebilir.',updated:'Son güncelleme',concept_short:'Konsept','snd.on':'Sesi aç','snd.off':'Sesi kapat',err:'Veri yüklenemedi.'},
- en:{'nav.game':'Game','nav.media':'Media','nav.roadmap':'Roadmap','nav.devlog':'Devlog','nav.studio':'Studio',concept:'Playtest footage; the sky and effects are an AI-made concept.','hero.pitch':'A multiplayer western train extraction shooter. Drive your train, rob the town, cross the bridge before the storm hits.','hero.cta1':'Roadmap','hero.cta2':'Steam wishlist (soon)','game.h':'What\'s an extraction shooter?','game.p':'Drop in, grab the loot, get out alive. Fail, and it\'s all gone.','game.risk':'Die and you lose everything you carry. That\'s why every escape feels like a win.','twist.h':'In High Noon Express, your ticket out is a train','media.h':'Frames from the playtest','media.p':'Playtest footage from November 2026. The game changes every week.','road.h':'Roadmap','road.p':'What you can play, what we\'re working on, what comes next. No dates; the order shows priority.','log.h':'Devlog','log.p':'A short note with every playtest build.','studio.p':'We\'re a small independent team making games in our spare time. High Noon Express is our first game, built by testing everything with friends in playtests.','role.1d':'Co-founder · systems and game design','role.2d':'Co-founder · look, models, trains','want.h':'Join the crew','want.p':'We\'re keeping an eye out for:','want.1':'Technical artist (shaders, VFX, Unity)','want.2':'Animator (first-person weapon animation)','want.3':'Backend and network developer','want.c':'Contact address and Discord coming here soon.','test.h':'Playtesters','test.p':'The friends who try every build with us and make the game better.',foot:'High Noon Express is in development; everything you see may change.',updated:'Last updated',concept_short:'Concept','snd.on':'Sound on','snd.off':'Sound off',err:'Could not load data.'}
+ tr:{'nav.game':'Oyun','nav.media':'Görüntüler','nav.roadmap':'Yol haritası','nav.devlog':'Devlog','nav.studio':'Stüdyo','hero.pitch':'Western temalı, çok oyunculu tren extraction shooter. Trenini sür, kasabayı soy, telgraf direğini çağırıp kaç.','hero.cta1':'Yol haritası','hero.cta2':'Steam istek listesi (yakında)','game.h':'Extraction shooter nedir?','game.p':'Haritaya gir, ganimeti kap, sağ çık. Çıkamazsan hepsi gider.','game.risk':'Ölürsen taşıdığın her şeyi kaybedersin. Bu yüzden her kaçış bir zafer.','twist.h':'High Noon Express\'te kaçış biletin bir tren','media.h':'Playtest\'ten kareler','media.p':'Aralık 2026 playtest görüntüleri. Oyun her hafta değişiyor.','road.h':'Yol haritası','road.p':'Ne oynanabilir, üzerinde ne çalışıyoruz, sırada ne var. Tarih vermiyoruz; sıra önceliği gösteriyor.','log.h':'Devlog','log.p':'Her playtest build\'iyle birlikte kısa bir not.','studio.p':'Boş vakitlerinde oyun yapan küçük, bağımsız bir ekibiz. High Noon Express ilk oyunumuz; her şeyi playtest\'lerde arkadaşlarımızla deneyerek kuruyoruz.','role.1d':'Kurucu ortak · sistemler ve oyun tasarımı','role.2d':'Kurucu ortak · görünüm, modeller, trenler','want.h':'Ekibe katıl','want.p':'Şu rollere göz kulak oluyoruz:','want.1':'Teknik sanatçı (shader, VFX, Unity)','want.2':'Animatör (birinci şahıs silah animasyonları)','want.3':'Backend ve ağ geliştiricisi','want.c':'İletişim adresi ve Discord yakında burada.','test.h':'Playtester\'lar','test.p':'Her build\'i bizimle deneyen ve oyunu daha iyi yapan arkadaşlarımız.',foot:'High Noon Express geliştirme aşamasında; gördüğün her şey değişebilir.',updated:'Son güncelleme',concept_short:'Konsept',err:'Veri yüklenemedi.'},
+ en:{'nav.game':'Game','nav.media':'Media','nav.roadmap':'Roadmap','nav.devlog':'Devlog','nav.studio':'Studio','hero.pitch':'A multiplayer western train extraction shooter. Drive your train, rob the town, call the Telegraph Post and get out.','hero.cta1':'Roadmap','hero.cta2':'Steam wishlist (soon)','game.h':'What\'s an extraction shooter?','game.p':'Drop in, grab the loot, get out alive. Fail, and it\'s all gone.','game.risk':'Die and you lose everything you carry. That\'s why every escape feels like a win.','twist.h':'In High Noon Express, your ticket out is a train','media.h':'Frames from the playtest','media.p':'Playtest screenshots from December 2026. The game changes every week.','road.h':'Roadmap','road.p':'What you can play, what we\'re working on, what comes next. No dates; the order shows priority.','log.h':'Devlog','log.p':'A short note with every playtest build.','studio.p':'We\'re a small independent team making games in our spare time. High Noon Express is our first game, built by testing everything with friends in playtests.','role.1d':'Co-founder · systems and game design','role.2d':'Co-founder · look, models, trains','want.h':'Join the crew','want.p':'We\'re keeping an eye out for:','want.1':'Technical artist (shaders, VFX, Unity)','want.2':'Animator (first-person weapon animation)','want.3':'Backend and network developer','want.c':'Contact address and Discord coming here soon.','test.h':'Playtesters','test.p':'The friends who try every build with us and make the game better.',foot:'High Noon Express is in development; everything you see may change.',updated:'Last updated',concept_short:'Concept',err:'Could not load data.'}
 };
 const COLS={done:{tr:['Oynanabilir','playtest\'te var'],en:['Playable','in the playtest']},now:{tr:['Şimdi','üzerinde çalışıyoruz'],en:['Now','in the works']},next:{tr:['Sonra','sıradaki büyük adım'],en:['Next','the next big step']},later:{tr:['Daha sonra','ufukta'],en:['Later','on the horizon']}};
 const LOOP={tr:[['Gir','Donanımını seç, haritaya çık.'],['Topla','Ganimet, silah, değerli eşya.'],['Kaç','Süre dolmadan çıkışa ulaş.'],['Güçlen','Sat, yükselt, daha iddialı dön.']],en:[['Drop in','Pick your gear, hit the map.'],['Loot','Valuables, weapons, rare finds.'],['Escape','Reach the exit before time runs out.'],['Upgrade','Sell, upgrade, come back bolder.']]};
-const VS={tr:{h:['','Klasik extraction','High Noon Express'],r:[['Ganimetin','Sırt çantanda','Trenin vagonlarında'],['Kaçışın','Yürüyerek çıkış noktasına','Trenle, köprünün üstünden'],['Rakiplerin','Haritadaki oyuncular','Yan raydan ateş eden trenler de'],['Kaybedersen','Çantandakiler gider','Treni çalan, ganimetini de alır']]},en:{h:['','Classic extraction','High Noon Express'],r:[['Your loot','In your backpack','In your train\'s wagons'],['Your escape','On foot to an exit','By train, across the bridge'],['Your rivals','Players on the map','Trains firing from the next track too'],['If you lose','Your bag is gone','Whoever steals your train takes the loot']]}};
+const VS={tr:{h:['','Klasik extraction','High Noon Express'],r:[['Ganimetin','Sırt çantanda','Trenin vagonlarında'],['Kaçışın','Yürüyerek çıkış noktasına','Trenle, telgraf direğinden'],['Rakiplerin','Haritadaki oyuncular','Yan raydan ateş eden trenler de'],['Kaybedersen','Çantandakiler gider','Treni çalan, ganimetini de alır']]},en:{h:['','Classic extraction','High Noon Express'],r:[['Your loot','In your backpack','In your train\'s wagons'],['Your escape','On foot to an exit','By train, from a Telegraph Post'],['Your rivals','Players on the map','Trains firing from the next track too'],['If you lose','Your bag is gone','Whoever steals your train takes the loot']]}};
 const PILLARS=[
- {img:'media/shot-5.jpg',tr:['Trenin senin kalen','Sür, çatısında savaş, rakibini çal.'],en:['Your train is your fortress','Drive it, fight on its roof, steal theirs.']},
- {img:'media/shot-27.jpg',tr:['Kasabayı soy','Dükkanlar, sandıklar, banka kasası.'],en:['Rob the town','Stores, crates and the bank vault.']},
- {img:'media/shot-24.jpg',tr:['Fırtınadan önce kaç','İki köprü, tek şans.'],en:['Beat the storm','Two bridges, one shot.']},
- {img:'media/depot-concept.jpg',concept:true,tr:['Trenini kur','Gatling, zırh, projektör: senin trenin, senin tarzın.'],en:['Build your train','Gatling, armor, searchlight: your train, your style.']}
+ {img:'media/loco-roof.jpg',tr:['Trenin senin kalen','Sür, çatısında savaş, rakibini çal.'],en:['Your train is your fortress','Drive it, fight on its roof, steal theirs.']},
+ {img:'media/bank-street.jpg',tr:['Kasabayı soy','Dükkanlar, sandıklar, banka kasası.'],en:['Rob the town','Stores, crates and the bank vault.']},
+ {img:'media/ground-split.jpg',pos:'100%',tr:['Telgraf direğinden kaç','Direği çağır, sayaç bitene kadar dayan. Toprak yarılınca trenin ve ganimetin seninle çıkar.'],en:['Call the Telegraph Post','Hold out until the timer runs out. When the ground splits, you ride out with your train and your loot.']},
+ {img:'media/train-editor.jpg',tr:['Trenini kur','Vagon vagon, kat kat: senin trenin, senin tarzın.'],en:['Build your train','Wagon by wagon, floor by floor: your train, your style.']}
 ];
 const SHOTS=[
- ['media/hero.jpg',['Ana cadde, çatıdan.','Main street, from the rooftops.']],
- ['media/shot-24.jpg',['Serap, tren ve fırtına.','A mirage, a train and the storm.']],
- ['media/shot-20.jpg',['Lokomotif yanından geçerken.','The locomotive rolling past.']],
- ['media/shot-5.jpg',['Rakip trenin çatısına bakarken.','Eyeing a rival on the train roof.']],
- ['media/shot-27.jpg',['Kilise önünde çatışma.','A shootout by the church.']],
- ['media/shot-34.jpg',['Yakın mesafe, kollu tüfek.','Close quarters with the lever rifle.']],
- ['media/shot-14.jpg',['Vagonlar boyunca.','Down the length of the wagons.']]
+ ['media/desert-train.jpg',['Mesanın önünden geçen bir tren.','A train steaming past the mesa.']],
+ ['media/bank-street.jpg',['Gün batımında banka caddesi.','Bank street at sundown.']],
+ ['media/loco-roof.jpg',['Lokomotifin üstünde, toz ve duman.','On the locomotive, dust and smoke.']],
+ ['media/ground-split.jpg',['Telgraf direğinin alanında toprak yarılıyor.','The ground splits at a Telegraph Post.']],
+ ['media/tunnel.jpg',['Kayaya oyulmuş tünelden geçiş.','Through a tunnel cut into the rock.']],
+ ['media/house.jpg',['Kasabada bir evin içi.','Inside a house in town.']],
+ ['media/wagon.jpg',['Vagonun içinde.','Inside the wagon.']],
+ ['media/loco-side.jpg',['Rayların yanında, tabanca elde.','Trackside, revolver in hand.']],
+ ['media/map.jpg',['Büyük harita: kasabalar ve telgraf direkleri.','The big map: towns and Telegraph Posts.']],
+ ['media/station.jpg',['İstasyonda trenin ve sonraki seferin seni bekliyor.','At the Station: your train and your next expedition.']],
+ ['media/train-editor.jpg',['Tren editörü: vagonlar, katlar, parçalar.','The train editor: wagons, floors and parts.']],
+ ['media/title.jpg',['Başlık ekranı.','The title screen.']],
+ ['media/menu.jpg',['Oyun kur ya da açık bir oyuna katıl.','Host a game or join an open one.']]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='tr';
@@ -291,7 +288,7 @@ function render(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-i]').forEach(el=>{const t=T[lang][el.dataset.i];if(t)el.textContent=t;});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
-  document.getElementById('pillars').innerHTML=PILLARS.map(p=>`<article class="pillar"><div class="ph"><img src="${p.img}" alt="" loading="lazy">${p.concept?`<span class="chip">${esc(L('concept_short'))}</span>`:''}</div><div class="tx"><h3>${esc(p[lang][0])}</h3><p>${esc(p[lang][1])}</p></div></article>`).join('');
+  document.getElementById('pillars').innerHTML=PILLARS.map(p=>`<article class="pillar"><div class="ph"><img src="${p.img}" alt="" loading="lazy"${p.pos?` style="--pos:${p.pos}"`:''}>${p.concept?`<span class="chip">${esc(L('concept_short'))}</span>`:''}</div><div class="tx"><h3>${esc(p[lang][0])}</h3><p>${esc(p[lang][1])}</p></div></article>`).join('');
   document.getElementById('loop').innerHTML=LOOP[lang].map((x,k)=>`<div class="step"><span class="n">${k===3?'&#8635;':k+1}</span><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('');
   const vs=VS[lang];document.getElementById('vs').innerHTML=`<thead><tr>${vs.h.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${vs.r.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>`;
   document.getElementById('reel').innerHTML=SHOTS.map(s=>`<figure><img src="${s[0]}" alt="${esc(s[1][i])}" loading="lazy"><figcaption>${esc(s[1][i])}</figcaption></figure>`).join('');
@@ -312,20 +309,6 @@ const step=dir=>{const f=reel.querySelector('figure');const w=f?f.getBoundingCli
 document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
 reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1);}if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
-const v=document.getElementById('bgv'),vt=document.getElementById('vtoggle'),snd=document.getElementById('snd');
-let userMuted=false;
-const syncSnd=()=>{snd.classList.toggle('ask',v.muted&&!userMuted);snd.dataset.i=v.muted?'snd.on':'snd.off';snd.textContent=L(snd.dataset.i);snd.setAttribute('aria-pressed',String(!v.muted));};
-const setV=play=>{if(play){const p=v.play();if(p&&p.catch)p.catch(()=>{});}else{v.pause();}vt.innerHTML=play?'&#10073;&#10073;':'&#9654;';vt.setAttribute('aria-pressed',String(!play));vt.setAttribute('aria-label',play?'Pause background video':'Play background video');};
-const unlock=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#snd'))return;if(!userMuted&&v.muted){v.muted=false;syncSnd();}['pointerdown','keydown','touchend'].forEach(ev=>removeEventListener(ev,unlock,true));};
-const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(reduce){v.muted=true;setV(false);}
-else{
-  v.muted=false;
-  const p=v.play();
-  if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(()=>{});syncSnd();['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,unlock,true));});
-}
-vt.addEventListener('click',()=>setV(v.paused));
-snd.addEventListener('click',e=>{e.stopPropagation();v.muted=!v.muted;userMuted=v.muted;if(!v.muted&&v.paused)setV(true);syncSnd();});
 render();
 Promise.all([fetch('data/roadmap.json').then(r=>{if(!r.ok)throw 0;return r.json();}),fetch('data/devlog.json').then(r=>{if(!r.ok)throw 0;return r.json();})])
   .then(([a,b])=>{road=a;logs=b;render();})
